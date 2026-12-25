@@ -3,6 +3,7 @@ name: Windows-Version bauen
 on:
   workflow_dispatch: {}
   push:
+    branches: [filou-design]
     tags: ["v*"]
 
 permissions:
