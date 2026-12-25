@@ -1,3 +1,5 @@
+import { FilouMark, FilouWordmark } from "../filou/FilouMark";
+import { BlockField } from "../filou/BlockField";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { WindowControls } from "../ui/WindowControls";
 import { Icon } from "@iconify/react";
@@ -10,7 +12,6 @@ import { useAddMinecraftAccount } from "../../hooks/useAddMinecraftAccount";
 /** Selling points on the hero half. Icons come from the offline bundle. */
 const HIGHLIGHTS = [
   { icon: "solar:widget-add-bold", key: "mods" },
-  { icon: "solar:hanger-2-bold", key: "capes" },
   { icon: "solar:bolt-bold", key: "fps" },
   { icon: "solar:layers-bold", key: "versions" },
 ] as const;
@@ -109,23 +110,7 @@ export function WelcomeScreen() {
         {/* Layer 1 — the artwork, pushed far back: dimmed, desaturated and
             off-centred so it reads as texture under the copy rather than as a
             competing picture. Follows the pointer. */}
-        <div
-          aria-hidden
-          className="absolute inset-0 overflow-hidden"
-          style={{
-            transform: "translate3d(calc(var(--px) * 20px), calc(var(--py) * 15px), 0)",
-            transition: "transform 140ms ease-out",
-          }}
-        >
-          <div
-            className="welcome-art absolute inset-0 bg-cover opacity-[0.55] saturate-[0.9]"
-            style={{
-              backgroundImage: "url(/welcome-background.jpg)",
-              backgroundPosition: "46% 52%",
-              animation: "welcome-drift 18s ease-in-out infinite",
-            }}
-          />
-        </div>
+        <div aria-hidden className="absolute inset-0"><BlockField horizon={0.3} /></div>
 
         {/* Layer 2 — accent bloom. Stays put; only the artwork moves. */}
         <div
@@ -151,9 +136,7 @@ export function WelcomeScreen() {
         {/* The wordmark is type, not an image — the same treatment the app
             header uses. The painted logo asset is not the current brand. */}
         <div className="relative z-10" style={rise(60)}>
-          <span className="font-smallcaps text-3xl tracking-wider font-bold text-white text-shadow">
-            NoRiskClient
-          </span>
+          <FilouWordmark className="text-4xl" />
         </div>
 
         <div className="relative z-10">
@@ -201,12 +184,7 @@ export function WelcomeScreen() {
         />
 
         <div className="relative flex flex-col items-center text-center">
-          <img
-            src="/logo.png"
-            alt=""
-            className="w-16 h-16 mb-6 drop-shadow-[0_0_28px_rgba(255,255,255,0.18)]"
-            style={rise(80)}
-          />
+          <FilouMark className="w-20 h-20 mb-6" style={rise(80)} />
 
           <h2 className="text-4xl font-smallcaps text-white" style={rise(160)}>
             {t("welcome.panel.title")}

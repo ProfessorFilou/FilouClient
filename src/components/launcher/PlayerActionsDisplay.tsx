@@ -3,7 +3,7 @@ import { MainLaunchButton } from './MainLaunchButton';
 import { PlayerRig } from './PlayerRig';
 import { useThemeStore } from '../../store/useThemeStore';
 import { ServerLaunchCard } from './ServerLaunchCard';
-import type { PromoOutlineConfig } from '@noriskclient/nrc-skin-renderer/postfx';
+import type { PromoOutlineConfig } from '../../vendor/skin-renderer/postfx';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-hot-toast';

@@ -10,12 +10,16 @@ import { NebulaGrid } from "./NebulaGrid";
 import { NebulaVoxels } from "./NebulaVoxels";
 import { NebulaLightning } from "./NebulaLightning";
 import { NebulaLiquidChrome } from "./NebulaLiquidChrome";
+import { useLocation } from "react-router-dom";
+import { BlockField } from "../filou/BlockField";
 import PlainBackground from "./PlainBackground";
 
 export function BackgroundEffect() {
   const currentEffect = useBackgroundEffectStore((s) => s.currentEffect);
   const qualityLevel = useQualitySettingsStore((s) => s.qualityLevel);
   const themeAccentColor = useThemeStore((s) => s.accentColor);
+
+  const onPlay = useLocation().pathname === "/play";
 
   const getQualityParams = () => {
     switch (qualityLevel) {
@@ -31,6 +35,13 @@ export function BackgroundEffect() {
   const qualityParams = getQualityParams();
 
   switch (currentEffect) {
+    case BACKGROUND_EFFECTS.FILOU_BLOCKS:
+      return (
+        <>
+          <BlockField horizon={onPlay ? 0.42 : 0.62} />
+          {!onPlay && <div className="absolute inset-0" style={{ backgroundColor: "#0c0a17cc" }} />}
+        </>
+      );
     case BACKGROUND_EFFECTS.MATRIX_RAIN:
       return (
         <MatrixRainEffect

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify/react";
-import { SkinRenderer } from "@noriskclient/nrc-skin-renderer/react";
-import type { EmoteAssetUrls } from "@noriskclient/nrc-skin-renderer/core";
+import { SkinRenderer } from "../../vendor/skin-renderer/react";
+import type { EmoteAssetUrls } from "../../vendor/skin-renderer/core";
 import { Modal } from "../ui/Modal";
 import { Button } from "../ui/buttons/Button";
 import { FieldLabel, SegmentedControl } from "../ui/SegmentedControl";

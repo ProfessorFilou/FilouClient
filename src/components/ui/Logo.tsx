@@ -1,3 +1,4 @@
+import { FilouMark } from "../filou/FilouMark";
 import { cn } from "../../lib/utils";
 
 interface LogoProps {
@@ -23,11 +24,7 @@ export function Logo({ size = "md", className, onClick }: LogoProps) {
       )}
       onClick={onClick}
     >
-      <img
-        src="/logo.png"
-        alt="NoRisk Logo"
-        className="w-full h-full object-contain"
-      />
+      <FilouMark className="w-full h-full" />
     </div>
   );
 }

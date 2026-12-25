@@ -1,46 +1,25 @@
-## Issues
+# FilouClient
 
-If you notice any bugs or missing features, you can let us know by opening an issue [here](https://norisk.gg/issues).
+Ein Minecraft-Launcher von [ProfessorFilou](https://github.com/ProfessorFilou).
 
-## License
-This code is originally forked and still uses a small amount of code from [LiquidLauncher](https://github.com/CCBlueX/LiquidLauncher).
+FilouClient ist noch in Arbeit und noch nicht zum Veröffentlichen gedacht. Er ist kein offizielles Produkt von NoRisk, Mojang oder Microsoft.
 
-Therefore, this project is also subject to the [GNU General Public License v3.0](LICENSE). This does only apply for source code located directly in this clean repository. During the development and compilation process, additional source code may be used to which we have obtained no rights. Such code is not covered by the GPL license.
-This project entirely or partially for free and even commercially. However, please consider the following:
+## Selbst bauen
 
-- **You must disclose the source code of your modified work and the source code you took from this project. This means you are not allowed to use code from this project (even partially) in a closed-source (or even obfuscated) application.**
-- **Your modified application must also be licensed under the GPL** 
+Du brauchst Node.js ab 20.19, Rust und Yarn.
 
-Do the above and share your source code with everyone; just like we do.
+```bash
+yarn install
+yarn tauri dev
+yarn tauri build
+```
 
-## Compile it yourself!
+Ohne eigene Installation geht es auf GitHub unter „Actions“ mit „Windows-Version bauen“.
 
-### Prerequisites
-- **Node.js** (v20.19 or higher) - [Download here](https://nodejs.org/en/download)
-- **Rust** (latest stable) - [Install here](https://www.rust-lang.org/tools/install)
-- **Yarn** package manager - `npm install -g yarn`
+## Herkunft und Lizenz
 
-### Setup Instructions
-1. Clone the repository:
-   ```bash
-   git clone --recurse-submodules https://github.com/NoRiskClient/noriskclient-launcher
-   cd noriskclient-launcher
-   ```
+FilouClient ist eine veränderte Version des [NoRisk Client Launchers](https://github.com/NoRiskClient/noriskclient-launcher), der auf [LiquidLauncher](https://github.com/CCBlueX/LiquidLauncher) zurückgeht. Danke an beide Teams.
 
-2. Install dependencies:
-   ```bash
-   yarn install
-   ```
+Verändert seit dem 25.12.2026, ausgehend von Commit `d1be601`: Name, Logo, Farben, Startseite, Animationen, 3D-Skin-Anzeige, Werbung und Launcher-Updates.
 
-3. Start development mode:
-   ```bash
-   yarn tauri dev
-   ```
-
-4. Build for production:
-   ```bash
-   yarn tauri build
-   ```
-
-## Contributing
-We appreciate contributions. So if you want to support us, feel free to make changes to NoRisk source code and submit a pull request.
+Der Code steht unter der [GNU General Public License v3.0](LICENSE). Wer FilouClient verändert und weitergibt, muss seinen Quellcode ebenfalls unter dieser Lizenz veröffentlichen.

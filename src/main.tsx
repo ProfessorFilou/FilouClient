@@ -6,6 +6,7 @@ import { RouterProvider } from "react-router-dom";
 import { I18nextProvider } from "react-i18next";
 import { router } from "./lib/router";
 import i18n, { i18nReady } from "./i18n/i18n";
+import "@fontsource-variable/inter";
 import "./styles/globals.css";
 
 disableBackdropBlurOnLinux();

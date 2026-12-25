@@ -16,7 +16,7 @@ import { getPlayerMcRealProfile, getWishlist } from "../../../../services/player
 import type { PlayerMcRealProfile, WishlistCard } from "../../../../types/player-profile";
 import type { McRealPost } from "../../../../types/mcreal";
 import { PlayerRig } from "../../../launcher/PlayerRig";
-import { SkinRenderer } from "@noriskclient/nrc-skin-renderer/react";
+import { SkinRenderer } from "../../../../vendor/skin-renderer/react";
 import { WebGLBoundary } from "../../../WebGLBoundary";
 import { usePlayerSkinTexture } from "../../../../hooks/useActiveSkinTexture";
 import { useEquippedCosmetics } from "../../../../hooks/useEquippedCosmetics";

@@ -1,10 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useThemeStore } from "../../store/useThemeStore";
-import { AdCaption, AdFrame, MAIN_AD_SLOT, useAdSize } from "./AdCard";
-import { NewsSection } from "../news/NewsSection";
-import { RailWidgetSlot } from "./widgets/RailWidgetSlot";
-import { AdOptInWidget, useAskForAds } from "./AdOptInWidget";
 
 const RAIL_BORDER = 2;
 const AD_PADDING = 12;
@@ -22,8 +18,6 @@ const RailContext = createContext<RailSlot>({ target: null, headerTarget: null, 
 
 export function AdRailLayout({ children }: { children: ReactNode }) {
   const accentColor = useThemeStore((state) => state.accentColor);
-  const railAd = useAdSize(MAIN_AD_SLOT);
-  const askForAds = useAskForAds();
   const [target, setTarget] = useState<HTMLElement | null>(null);
   const [headerTarget, setHeaderTarget] = useState<HTMLElement | null>(null);
   const [panels, setPanels] = useState(0);
@@ -35,14 +29,14 @@ export function AdRailLayout({ children }: { children: ReactNode }) {
         <div
           data-page-area
           className="relative flex-1 min-h-0"
-          style={{ ["--ad-rail-width" as string]: `${AD_RAIL_WIDTH + RAIL_GAP}px` }}
+          style={{ ["--ad-rail-width" as string]: panels > 0 ? `${AD_RAIL_WIDTH + RAIL_GAP}px` : "0px" }}
         >
           <div className="absolute inset-0 overflow-hidden" style={{ paddingRight: "var(--ad-rail-width)" }}>
             {children}
           </div>
           <aside
             className="absolute top-0 right-0 bottom-0 z-20 py-3"
-            style={{ paddingRight: RAIL_GAP }}
+            style={{ paddingRight: RAIL_GAP, display: panels > 0 ? undefined : "none" }}
           >
             <div
               className="h-full flex flex-col rounded-lg overflow-hidden backdrop-blur-lg"
@@ -52,21 +46,7 @@ export function AdRailLayout({ children }: { children: ReactNode }) {
                 background: `linear-gradient(180deg, ${accentColor.value}1f, ${accentColor.value}0a), rgba(0, 0, 0, 0.3)`,
               }}
             >
-              <div ref={setTarget} className="flex-1 min-h-0 flex flex-col gap-2 p-2.5 overflow-y-auto custom-scrollbar">
-                {panels === 0 && <NewsSection />}
-              </div>
-              <div className="shrink-0 flex flex-col gap-2 p-3 pt-0">
-                {railAd ? (
-                  <>
-                    <AdFrame slot={MAIN_AD_SLOT} size={railAd} />
-                    <AdCaption slot={MAIN_AD_SLOT} />
-                  </>
-                ) : askForAds ? (
-                  <AdOptInWidget {...RAIL_SLOT} />
-                ) : (
-                  <RailWidgetSlot {...RAIL_SLOT} />
-                )}
-              </div>
+              <div ref={setTarget} className="flex-1 min-h-0 flex flex-col gap-2 p-2.5 overflow-y-auto custom-scrollbar" />
             </div>
           </aside>
         </div>

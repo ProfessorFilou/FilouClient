@@ -6,7 +6,7 @@ import { readFileSync } from 'fs';
 const pkg = JSON.parse(
   readFileSync(resolve(import.meta.dirname, 'package.json'), 'utf-8'),
 ) as { dependencies: Record<string, string> };
-const skinRendererVersion = pkg.dependencies['@noriskclient/nrc-skin-renderer'];
+const skinRendererVersion = pkg.dependencies['skinview3d'];
 
 const host = process.env.TAURI_DEV_HOST;
 
@@ -20,7 +20,8 @@ export default defineConfig(async ({ command }) => ({
   },
 
   resolve: {
-    dedupe: ["three", "react", "react-dom", "@react-three/fiber", "@react-three/drei"],
+    // skinview3d braucht seine eigene three-Version, darum steht three hier nicht.
+    dedupe: ["react", "react-dom", "@react-three/fiber", "@react-three/drei"],
     alias: [
       {
         find: /^@iconify\/react$/,

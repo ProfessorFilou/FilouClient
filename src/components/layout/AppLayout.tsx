@@ -11,9 +11,7 @@ import { LauncherBackdrop, useLauncherSurface } from "./LauncherBackdrop";
 import * as ConfigService from "../../services/launcher-config-service";
 import { SocialsModal } from "../modals/SocialsModal";
 import { AdRailLayout } from "../ads/AdRail";
-import { AdConsentOverlay } from "../ads/AdConsentOverlay";
-import { AdOptInDialog } from "../ads/AdOptInDialog";
-import { useLauncherAdsStore } from "../../store/launcher-ads-store";
+import { FilouWordmark } from "../filou/FilouMark";
 import { useMinecraftAuthStore } from "../../store/minecraft-auth-store";
 // TODO: Re-enable when WebSocket is stable
 import { useLiveConnection } from "../../hooks/useLiveConnection";
@@ -31,7 +29,6 @@ import { SettingsModal } from "../modals/SettingsModal";
 import { ProfileDuplicateModal } from "../modals/ProfileDuplicateModal";
 import { exit } from '@tauri-apps/plugin-process';
 import { Tooltip } from "../ui/Tooltip";
-import { HeaderInfoCarousel } from "../header/HeaderInfoCarousel";
 import { toast } from 'react-hot-toast';
 import { useTranslation } from "react-i18next";
 import { parseErrorMessage } from "../../utils/error-utils";
@@ -85,12 +82,7 @@ export function AppLayout({
   const { accentColor: themeAccentColor } = useThemeStore();
   const { loadCurrentUser, loadFriends, loadPendingRequests } = useFriendsStore();
   const { loadChats } = useChatStore();
-  const refreshAds = useLauncherAdsStore((state) => state.refresh);
   const activeAccountId = useMinecraftAuthStore((state) => state.activeAccount?.id);
-
-  useEffect(() => {
-    void refreshAds();
-  }, [refreshAds, activeAccountId]);
 
   useLiveConnection(activeAccountId);
 
@@ -178,8 +170,6 @@ export function AppLayout({
       <ProfileSettingsModal />
       <SettingsModal />
       <ProfileDuplicateModal />
-      <AdConsentOverlay />
-      <AdOptInDialog />
     </div>
   );
 }
@@ -287,7 +277,7 @@ function HeaderBar() {
 
   return (
     <div
-      className="h-20 flex-shrink-0 border-b-2 backdrop-blur-lg flex items-center justify-between px-8 z-10"
+      className="h-20 flex-shrink-0 border-b-2 backdrop-blur-lg flex items-center justify-between gap-4 px-5 z-10"
       style={{
         borderColor: `${accentColor.value}40`,
         backgroundColor: `rgba(${Number.parseInt(accentColor.value.slice(1, 3), 16)}, ${Number.parseInt(
@@ -303,10 +293,10 @@ function HeaderBar() {
         <div className="flex flex-col items-start">
           <div className="flex items-center gap-3">
             <h1
-              className="font-smallcaps text-2xl tracking-wider font-bold text-shadow"
+              className="text-[1.5rem]"
               data-tauri-drag-region
             >
-              NoRiskClient
+              <FilouWordmark className="pointer-events-none" />
             </h1>
             {availableUpdate && (
               <Tooltip content={isUpdating ? t('header.update.tooltip_updating') : t(availableUpdate.ready ? 'header.update.tooltip_ready' : 'header.update.tooltip_available', { version: availableUpdate.version })}>
@@ -325,7 +315,7 @@ function HeaderBar() {
               </Tooltip>
             )}
           </div>
-          <HeaderInfoCarousel version={appVersion} />
+          <span className="mt-1 text-white/70 font-minecraft text-[10px] leading-none">v{appVersion ?? "?.?.?"}</span>
         </div>
       </div>
 

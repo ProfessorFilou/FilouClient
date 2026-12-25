@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { SkinRenderer } from '@noriskclient/nrc-skin-renderer/react';
-import type { PromoOutlineConfig } from '@noriskclient/nrc-skin-renderer/postfx';
-import type { SnapshotCosmetic } from '@noriskclient/nrc-skin-renderer/snapshot';
+import { SkinRenderer } from '../../vendor/skin-renderer/react';
+import type { PromoOutlineConfig } from '../../vendor/skin-renderer/postfx';
+import type { SnapshotCosmetic } from '../../vendor/skin-renderer/snapshot';
 
 import { SkinViewer } from './SkinViewer';
 import { WebGLBoundary } from '../WebGLBoundary';
-import { isWebGLAvailable } from '@noriskclient/nrc-skin-renderer';
+import { isWebGLAvailable } from '../../vendor/skin-renderer';
 import { useActiveSkinTexture, usePlayerSkinTexture } from '../../hooks/useActiveSkinTexture';
 import { useEquippedCosmetics } from '../../hooks/useEquippedCosmetics';
 import { useIdleEmote } from '../../hooks/useIdleEmote';
@@ -117,7 +117,7 @@ export function PlayerRig({ playerName, playerId, outline, scale = 1 }: PlayerRi
     [playerName, selectedIcon.url, selectedIcon.plus],
   );
 
-  const rigTextureUrl = hasAccount ? textureUrl : NO_ACCOUNT_SKIN_URL;
+  const rigTextureUrl = (hasAccount && textureUrl) || NO_ACCOUNT_SKIN_URL;
   const rigVariant = hasAccount ? variant : "slim";
   const rigCosmetics = hasAccount ? equipped : NO_COSMETICS;
   const rigNametag = hasAccount

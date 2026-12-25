@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify/react";
-import { SkinRenderer } from "@noriskclient/nrc-skin-renderer/react";
+import { SkinRenderer } from "../../vendor/skin-renderer/react";
 import { WebGLBoundary } from "../WebGLBoundary";
 import { IconButton } from "../ui/buttons/IconButton";
 import { CapeImage } from "../capes/CapeImage";

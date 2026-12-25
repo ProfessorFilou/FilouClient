@@ -3,6 +3,7 @@ import { persist } from "zustand/middleware";
 
 export enum BACKGROUND_EFFECTS {
   NONE = "none",
+  FILOU_BLOCKS = "filou-blocks",
   MATRIX_RAIN = "matrix-rain",
   ENCHANTMENT_PARTICLES = "enchantment-particles",
   NEBULA_WAVES = "nebula-waves",
@@ -36,7 +37,7 @@ interface BackgroundEffectState {
 export const useBackgroundEffectStore = create<BackgroundEffectState>()(
   persist(
     (set) => ({
-      currentEffect: BACKGROUND_EFFECTS.RETRO_GRID,
+      currentEffect: BACKGROUND_EFFECTS.FILOU_BLOCKS,
       customMediaUrl: null,
       customMediaType: null,
       customMediaOpacity: 0.25,
@@ -53,7 +54,7 @@ export const useBackgroundEffectStore = create<BackgroundEffectState>()(
       setCustomMediaHideEffects: (hideEffects) => set({ customMediaHideEffects: hideEffects }),
     }),
     {
-      name: "norisk-background-effect-storage",
+      name: "filou-background-effect-storage",
     },
   ),
 );

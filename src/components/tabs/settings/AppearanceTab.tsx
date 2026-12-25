@@ -10,7 +10,7 @@ import EffectPreviewCard from "../../EffectPreviewCard";
 import { useThemeStore } from "../../../store/useThemeStore";
 import { BACKGROUND_EFFECTS, useBackgroundEffectStore } from "../../../store/background-effect-store";
 import { useQualitySettingsStore } from "../../../store/quality-settings-store";
-import { isWebGLAvailable } from "@noriskclient/nrc-skin-renderer";
+import { isWebGLAvailable } from "../../../vendor/skin-renderer";
 import { useSettingsConfig, useSettingsKeywords } from "./settings-context";
 import { open } from "@tauri-apps/plugin-dialog";
 import { toast } from "../../ui/GlobalToaster";
@@ -34,6 +34,7 @@ export function AppearanceTab() {
     useQualitySettingsStore();
 
   const backgroundOptions = [
+    { id: BACKGROUND_EFFECTS.FILOU_BLOCKS, name: "Filou", icon: "solar:widget-bold" },
     { id: BACKGROUND_EFFECTS.MATRIX_RAIN, name: t("settings.background.matrix_rain"), icon: "solar:code-bold" },
     { id: BACKGROUND_EFFECTS.ENCHANTMENT_PARTICLES, name: t("settings.background.enchantment_table"), icon: "solar:magic-stick-bold" },
     { id: BACKGROUND_EFFECTS.NEBULA_WAVES, name: t("settings.background.nebula_waves"), icon: "solar:soundwave-bold" },

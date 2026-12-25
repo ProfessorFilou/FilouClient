@@ -266,10 +266,10 @@ const THEME_STORAGE_KEY = "norisk-theme-storage";
 export const useThemeStore = create<ThemeState>()(
   persist(
     (set, get) => ({
-      accentColor: ACCENT_COLORS.blue,
-      isBackgroundAnimationEnabled: false,
+      accentColor: ACCENT_COLORS.violet,
+      isBackgroundAnimationEnabled: true,
       showNavLabels: true,
-      staticBackground: true,
+      staticBackground: false,
       hasAcceptedTermsOfService: false,
       hasAcceptedCapeGuidelines: false,
       customColorHistory: [],
@@ -287,7 +287,7 @@ export const useThemeStore = create<ThemeState>()(
       // Featured HugoSMP card - defaults
       featureMode: false,
       // Language - defaults
-      language: "en" as SupportedLanguage,
+      language: (navigator.language.startsWith("de") ? "de" : "en") as SupportedLanguage,
       // Analytics consent state - defaults
       analyticsConsent: {
         hasSeenBanner: false,

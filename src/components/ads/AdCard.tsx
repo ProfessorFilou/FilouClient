@@ -1,22 +1,17 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useLauncherAdsStore } from "../../store/launcher-ads-store";
 import type { AdSize } from "../../services/ads-service";
 import { AdSlot } from "./AdSlot";
 import { AdFallback } from "./AdFallback";
 import { useOpenAdPause } from "./AdPauseDialog";
 import { cn } from "../../lib/utils";
-import { isPaused } from "../../lib/ads-pause";
 
 export { MAIN_AD_SLOT, FRIENDS_AD_SLOT, LOG_AD_SLOT } from "../../services/ads-service";
 const FALLBACK_DELAY_MS = 5000;
 
-export function useAdSize(slot: string): AdSize | null {
-  const active = useLauncherAdsStore((state) => state.active);
-  const size = useLauncherAdsStore((state) => state.slots[slot]);
-  const paused = useLauncherAdsStore((state) => isPaused(state.pauses, slot, Date.now()));
-  const optedIn = useLauncherAdsStore((state) => state.record?.choice === "on");
-  return active && size && optedIn && !paused ? size : null;
+// FilouClient zeigt keine Werbung.
+export function useAdSize(_slot: string): AdSize | null {
+  return null;
 }
 
 export function AdCaption({ slot }: { slot: string }) {

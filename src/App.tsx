@@ -63,6 +63,8 @@ import { useSkinStore } from "./store/useSkinStore";
 import { invalidatePlayerAppearance } from "./services/cosmetic-cache";
 import { useTranslation } from "react-i18next";
 import { IncomingCallPopup } from "./components/voice/IncomingCallPopup";
+import { FilouIntro } from "./components/filou/FilouIntro";
+import { PointerSparks } from "./components/filou/PointerSparks";
 import { useVoiceStore } from "./store/voice-store";
 import { useAnnounceWhileFriendsHidden } from "./components/voice/hooks";
 
@@ -538,6 +540,8 @@ export function App() {
       style={isMobile ? { paddingBottom: "var(--keyboard-settled, 0px)" } : undefined}
     >
       <ThemeInitializer />
+      {!isMobile && <PointerSparks />}
+      {!isMobile && <FilouIntro />}
       <ScrollbarProvider />
       <GlobalToaster />
       {!isMobile && <IncomingCallPopup />}

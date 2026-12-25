@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "NoRisk Launcher",
-  "version": "0.6.32",
-  "identifier": "gg.norisk.NoRiskClientLauncherV3",
+  "productName": "FilouClient",
+  "version": "0.1.0",
+  "identifier": "de.professorfilou.filouclient",
   "build": {
     "beforeDevCommand": "yarn native-deps && yarn stage-native --debug && yarn dev",
     "devUrl": "http://localhost:1430",
@@ -28,7 +28,7 @@
       }
     },
     "cli": {
-      "description": "NoRisk Launcher",
+      "description": "FilouClient",
       "subcommands": {
         "launch": {
           "description": "Launch a profile with runtime-only overrides (does not persist)",
@@ -206,7 +206,7 @@
         "create": false,
         "fullscreen": false,
         "resizable": true,
-        "title": "NoRiskClient",
+        "title": "FilouClient",
         "width": 1280,
         "height": 800,
         "minWidth": 1080,
@@ -352,7 +352,7 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ],
-    "createUpdaterArtifacts": true,
+    "createUpdaterArtifacts": false,
     "fileAssociations": [
       {
         "ext": [

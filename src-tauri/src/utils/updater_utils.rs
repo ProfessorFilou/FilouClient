@@ -19,6 +19,9 @@ struct CachedUpdateCheck {
 
 static LAST_UPDATE_CHECK: Mutex<Option<CachedUpdateCheck>> = Mutex::new(None);
 
+/// Erst einschalten, wenn FilouClient eigene, signierte Updates anbietet.
+const SELF_UPDATE_ENABLED: bool = false;
+
 fn cached_update_check(is_beta_channel: bool) -> Option<Option<UpdateInfo>> {
     let guard = LAST_UPDATE_CHECK.lock().ok()?;
     let cached = guard.as_ref()?;
@@ -132,6 +135,12 @@ pub async fn check_update_available_detailed(
         "Checking for available updates (detailed) (Current: {}). Channel: {}",
         current_version, channel
     );
+
+    // Der eingebaute Updater laedt Versionen von NoRisk und wuerde FilouClient damit ersetzen.
+    if !SELF_UPDATE_ENABLED {
+        info!("Update check: disabled in FilouClient");
+        return Ok(None);
+    }
 
     let updater = build_updater(app_handle, is_beta_channel)?;
 
